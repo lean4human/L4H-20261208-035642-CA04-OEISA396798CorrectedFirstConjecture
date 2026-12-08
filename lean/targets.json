@@ -24,6 +24,30 @@
           "value": "定义方程含有级数的多次自复合，但这四个余数确定其二次项起所有系数的模 8 值。"
         }
       },
+      "review": {
+        "boundary_cases": "The target starts at degree 2. At degrees 2, 3, 4 and 5 the residues are 1, 1, 5 and 5. Degree 6 starts the next block. Hanna's original degree-one alignment instead requires 5 at degree 3, where a(3)=9 has residue 1.",
+        "correspondence": {
+          "conclusion": "The coefficient of X to the power n in A has residue 1 for offsets 0 and 1 modulo 4 and residue 5 for offsets 2 and 3 modulo 4, measured from n=2.",
+          "correspondence": "Stabilization realizes the source generating series. Divisibility of the difference by 8 encodes congruence, and the offset expression gives precisely the four consecutive degrees in each block.",
+          "definitions": "A is the unique zero-constant integral formal power series given by A=X+A∘4·A∘5. Iteration is formal substitution starting at X and the factors have the ordinary Cauchy product.",
+          "hypotheses": "The Lean fixed-point series is the normalized source series. Degrees range over natural n ≥ 2.",
+          "reviewer": "site-review-0x3WiO2yjy9I2vAvmyRquLMZczyrbVlUAv95ffdMTpE",
+          "scope": "The complete corrected first %C conjecture for A itself. Hanna’s literal original claim and the second through eighth iterate claims each have their own scope.",
+          "source_statement": "OEIS A396798 revision 19, first %C comment and first %F line with formula (1.a). Revision 3 records Hanna’s original alignment and revision 13 records Goyal’s correction."
+        },
+        "dependencies": "Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The target imports Mathlib PowerSeries substitution and integer ring definitions.",
+        "domains": "Integer coefficients, a zero-constant formal power series, natural composition counts and natural degrees.",
+        "evidence": {
+          "audit_sha256": "d13f32ecbe9b818c1805aebec99389a45ca5a23ddd271dd544dd707aa69ba59f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c23edc1499a97380720a584cf20d40ecf5c67d5652a132226c18f2bd1f5ce5a9"
+        },
+        "nonvacuity": "For R equal to the integers and r=4, Goyal's Lemma 4.1 gives the unique normalized solution. The zero constant assumption forces linear coefficient one by the defining equation. Independent Lean compilation of a396798_source_spec establishes existence and uniqueness of the exact coefficient-stabilized definition among all zero-constant integral solutions.",
+        "preparer": "site-publication-e03d36f95310727995f671f9bb24cf1c5e524de9",
+        "reviewer": "site-review-0x3WiO2yjy9I2vAvmyRquLMZczyrbVlUAv95ffdMTpE",
+        "source_sha256": "8246fea26c80c533ce450903d67eaec4f7505b89845d00ad67e2f034d4a192e3",
+        "target_digest": "860a5245cba4a8cdc8a2ee0c478bec5d177d184bf7f265ba1a343d2c6b6d480c"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna",
@@ -35,7 +59,7 @@
         "revision": "e03d36f95310727995f671f9bb24cf1c5e524de9",
         "sha256": "8246fea26c80c533ce450903d67eaec4f7505b89845d00ad67e2f034d4a192e3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "860a5245cba4a8cdc8a2ee0c478bec5d177d184bf7f265ba1a343d2c6b6d480c"
     }
   }
