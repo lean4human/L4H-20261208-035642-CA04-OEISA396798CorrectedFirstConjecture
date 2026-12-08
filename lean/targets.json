@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-035642-CA04-OEISA396798CorrectedFirstConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $A(X)=\\sum_{n\\ge1} a(n)X^n\\in\\mathbb Z[[X]]$ be the unique ordinary formal power series with zero constant term satisfying\n$$\nA(X)=X+A^{\\circ4}(X)\\,A^{\\circ5}(X).\n$$\nProve that the residues of $a(n)$ modulo $8$ repeat $1,1,5,5$ from $n=2$. For every integer $j\\ge0$, the coefficients of degrees $4j+2,4j+3,4j+4,4j+5$ have residues $1,1,5,5$, respectively.",
+          "title": "OEIS A396798 modulo 8, with the corrected starting index",
+          "value": "The four residues determine every coefficient from degree two modulo 8 despite the self-composition in the defining equation."
+        },
+        "zh": {
+          "statement": "设 $A(X)=\\sum_{n\\ge1} a(n)X^n\\in\\mathbb Z[[X]]$ 为满足下式且常数项为零的唯一普通形式幂级数。\n$$\nA(X)=X+A^{\\circ4}(X)\\,A^{\\circ5}(X).\n$$\n证明 $a(n)$ 模 $8$ 的余数从 $n=2$ 起按 $1,1,5,5$ 循环。即对每个整数 $j\\ge0$，次数 $4j+2,4j+3,4j+4,4j+5$ 的系数余数依次为 $1,1,5,5$。",
+          "title": "OEIS A396798 第一条猜想的更正（从第二项起的模 8 周期）",
+          "value": "定义方程含有级数的多次自复合，但这四个余数确定其二次项起所有系数的模 8 值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna",
+          "Dev D. Goyal"
+        ],
+        "locator": "OEIS A396798, revision 19, first %C comment and %F (1.a). The starting index was amended in revision 13.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna added the first conjecture in OEIS revision 3 (June 16, 2026) with the block starting at n=1. In §1.2 of his October 2026 preprint, Dev D. Goyal points out that a(3)=9 has remainder 1 where that alignment requires 5. Goyal changed the starting index to n=2 in revision 13 (October 28, 2026), and proves the corrected result in Corollary 3.2. The current entry attributes the correction to him. The preprint credits ChatGPT with the proof strategy and Lean code under Goyal’s direction and Claude with checking the work. The Lean4Human proof candidate uses the TrureTuring fourth- and fifth-iterate results to derive the corrected first-iterate conclusion from the defining equation.",
+        "revision": "e03d36f95310727995f671f9bb24cf1c5e524de9",
+        "sha256": "8246fea26c80c533ce450903d67eaec4f7505b89845d00ad67e2f034d4a192e3"
+      },
+      "state": "preparing",
+      "target_digest": "860a5245cba4a8cdc8a2ee0c478bec5d177d184bf7f265ba1a343d2c6b6d480c"
+    }
+  }
 }
