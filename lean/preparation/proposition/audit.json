@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every coefficient of degree n is stable after n+1 steps, and the fixed-point equation forces the linear coefficient to be one.",
+      "clause": "fixed-series",
+      "conclusion": "The coefficientwise construction gives the unique source series.",
+      "definitions": "The fixed point uses the ordinary product of the fourth and fifth compositional iterates.",
+      "dependencies": "Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The target imports Mathlib PowerSeries substitution and integer ring definitions.",
+      "hypotheses": "The source specifies constant coefficient zero. Each step from the zero series preserves this property.",
+      "nonvacuity": "For R equal to the integers and r=4, Goyal's Lemma 4.1 gives the unique normalized solution. The zero constant assumption forces linear coefficient one by the defining equation. Independent Lean compilation of a396798_source_spec establishes existence and uniqueness of the exact coefficient-stabilized definition among all zero-constant integral solutions.",
+      "quantifiers": "The source names one series over the integers. Lean defines each coefficient at its stabilization stage.",
+      "scope_and_credit": "OEIS revision 19, first %F line and formula (1.a). Goyal equations (1), (2) and Lemma 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the identity is X and at k=1 the iterate is A.",
+      "clause": "composition",
+      "conclusion": "The factors in the fixed-point equation are the fourth and fifth compositional iterates, multiplied by the ordinary Cauchy product.",
+      "definitions": "The identity is X and the successor substitutes A into the preceding iterate.",
+      "dependencies": "Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The target imports Mathlib PowerSeries substitution and integer ring definitions.",
+      "hypotheses": "A is integral and has constant coefficient zero, so Mathlib substitution computes ordinary formal composition and preserves the zero constant coefficient.",
+      "nonvacuity": "For R equal to the integers and r=4, Goyal's Lemma 4.1 gives the unique normalized solution. The zero constant assumption forces linear coefficient one by the defining equation. Independent Lean compilation of a396798_source_spec establishes existence and uniqueness of the exact coefficient-stabilized definition among all zero-constant integral solutions.",
+      "quantifiers": "Recursion defines the compositional iterate for every natural k.",
+      "scope_and_credit": "OEIS first %F line expressly defines iteration. Goyal section 1.1 distinguishes composition and ordinary powers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target starts at degree 2. At degrees 2, 3, 4 and 5 the residues are 1, 1, 5 and 5. Degree 6 starts the next block. Hanna's original degree-one alignment instead requires 5 at degree 3, where a(3)=9 has residue 1.",
+      "clause": "corrected-period",
+      "conclusion": "Residues 1 for (n−2) mod 4 in {0,1} and 5 for it in {2,3}.",
+      "definitions": "The residue of the degree-n coefficient of A is encoded as divisibility of an integer difference by 8.",
+      "dependencies": "Corollary 3.2 at k=1 reduces to 1+4 times the indicator of n congruent to 0 or 1 modulo 4. The independent Lean proof uses the exact frozen target and two pinned TrureTuring iterate results.",
+      "hypotheses": "A is the source fixed point and the hypothesis 2 ≤ n makes natural subtraction of 2 exact.",
+      "nonvacuity": "For R equal to the integers and r=4, Goyal's Lemma 4.1 gives the unique normalized solution. The zero constant assumption forces linear coefficient one by the defining equation. Independent Lean compilation of a396798_source_spec establishes existence and uniqueness of the exact coefficient-stabilized definition among all zero-constant integral solutions.",
+      "quantifiers": "For every natural n with n at least 2, equivalently all degrees 4j+2 through 4j+5 for every nonnegative integer j.",
+      "scope_and_credit": "Paul D. Hanna added the first conjecture in OEIS A396798 revision 3 on June 16, 2026. Dev D. Goyal corrected its starting index in revision 13 on October 28, 2026. Goyal's October preprint, The iterates of a self-referential power series modulo 8, records the original counterexample in section 1.2 and proves the corrected statement in Corollary 3.2 at k=1 and section 4.4. The preprint credits ChatGPT (GPT-6) with the proof and Lean implementation and Claude Opus 5.5 with checking and the revised paper. The Lean4Human adapter derives the coefficient period using the fourth- and fifth-iterate results of TrureTuring at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c23edc1499a97380720a584cf20d40ecf5c67d5652a132226c18f2bd1f5ce5a9",
+  "repository": "lean4human/L4H-20261208-035642-CA04-OEISA396798CorrectedFirstConjecture",
+  "reviewer_operation": "site-review-0x3WiO2yjy9I2vAvmyRquLMZczyrbVlUAv95ffdMTpE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen bilingual statement and Lean target capture the corrected first OEIS comment in full. The original official history records the degree-one alignment, and section 1.2 of Goyal’s preprint checks the counterexample a(3)=9. Revision 13 and the current first comment specify degree two. Corollary 3.2 at k=1 and its proof in section 4.4 give exactly the four residues for all n ≥ 2. The defining equation and Lemma 4.1 identify the source series, with independent kernel verification of the stabilization, fixed point and uniqueness for the exact frozen definitions. The coefficient target uses integer divisibility and a degree offset of two.",
+  "source_digest": "8246fea26c80c533ce450903d67eaec4f7505b89845d00ad67e2f034d4a192e3",
+  "target_id": "proposition"
+}

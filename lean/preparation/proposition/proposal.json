@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(X)=\\sum_{n\\ge1} a(n)X^n\\in\\mathbb Z[[X]]$ be the unique ordinary formal power series with zero constant term satisfying\n$$\nA(X)=X+A^{\\circ4}(X)\\,A^{\\circ5}(X).\n$$",
+      "id": "fixed-series",
+      "lean_fragment": "noncomputable def A396798.step (A : PowerSeries ℤ) : PowerSeries ℤ :=\n  X + A396798.iterate A 4 * A396798.iterate A 5\n\n/-- The integral fixed point, taking each coefficient after it has stabilized. -/\nnoncomputable def A396798.series : PowerSeries ℤ :=\n  mk fun n => coeff n (A396798.step^[n + 1] 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $A^{\\circ0}(X)=X$ and $A^{\\circ(k+1)}(X)=A^{\\circ k}(A(X))$ by formal substitution.",
+      "id": "composition",
+      "lean_fragment": "| 0 => X\n  | k + 1 => (A396798.iterate A k).subst A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the residues of $a(n)$ modulo $8$ repeat $1,1,5,5$ from $n=2$. For every integer $j\\ge0$, the coefficients of degrees $4j+2,4j+3,4j+4,4j+5$ have residues $1,1,5,5$, respectively.",
+      "id": "corrected-period",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →\n    (8 : ℤ) ∣ coeff n A396798.series - (if (n - 2) % 4 < 2 then (1 : ℤ) else 5)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e03d36f95310727995f671f9bb24cf1c5e524de9",
+  "reading": {
+    "en": {
+      "contribution": "The corrected statement determines every coefficient of A modulo 8 from degree two by the block 1, 1, 5, 5.",
+      "credit": "Paul D. Hanna added the first conjecture in OEIS A396798 revision 3 on June 16, 2026. Dev D. Goyal corrected its starting index in revision 13 on October 28, 2026. Goyal's October preprint, The iterates of a self-referential power series modulo 8, records the original counterexample in section 1.2 and proves the corrected statement in Corollary 3.2 at k=1 and section 4.4. The preprint credits ChatGPT (GPT-6) with the proof and Lean implementation and Claude Opus 5.5 with checking and the revised paper. The Lean4Human adapter derives the coefficient period using the fourth- and fifth-iterate results of TrureTuring at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+      "motivation": "An integral power series is defined by a fixed-point equation with fourth and fifth compositional iterates. The OEIS comment asks for the residue pattern of its coefficients.",
+      "statement": "Let $A(X)=\\sum_{n\\ge1} a(n)X^n\\in\\mathbb Z[[X]]$ be the unique ordinary formal power series with zero constant term satisfying\n$$\nA(X)=X+A^{\\circ4}(X)\\,A^{\\circ5}(X).\n$$\nProve that the residues of $a(n)$ modulo $8$ repeat $1,1,5,5$ from $n=2$. For every integer $j\\ge0$, the coefficients of degrees $4j+2,4j+3,4j+4,4j+5$ have residues $1,1,5,5$, respectively.",
+      "title": "OEIS A396798 modulo 8, with the corrected starting index"
+    },
+    "zh": {
+      "contribution": "更正版用从二次项起循环的 1、1、5、5 确定 A 的所有相应系数模 8 的余数。",
+      "credit": "Paul D. Hanna 于 2026 年 6 月 16 日在 OEIS A396798 第 3 次修订加入首条猜想。Dev D. Goyal 于同年 10 月 28 日在第 13 次修订更正起点。其 10 月预印本第 1.2 节给出首版反例，推论 3.2 的 k=1 情形和第 4.4 节证明更正后的命题。论文将证明与 Lean 实现归功于 ChatGPT（GPT-6），将核验与现版稿件归功于 Claude Opus 5.5。本题的 Lean4Human 适配器使用 TrureTuring 固定提交 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f 的第四与第五次复合迭代结果。",
+      "motivation": "含第四和第五次自复合迭代的方程隐式定义整数幂级数。OEIS 首条注释提出其系数的余数规律。",
+      "statement": "设 $A(X)=\\sum_{n\\ge1} a(n)X^n\\in\\mathbb Z[[X]]$ 为满足下式且常数项为零的唯一普通形式幂级数。\n$$\nA(X)=X+A^{\\circ4}(X)\\,A^{\\circ5}(X).\n$$\n证明 $a(n)$ 模 $8$ 的余数从 $n=2$ 起按 $1,1,5,5$ 循环。即对每个整数 $j\\ge0$，次数 $4j+2,4j+3,4j+4,4j+5$ 的系数余数依次为 $1,1,5,5$。",
+      "title": "OEIS A396798 第一条猜想的更正（从第二项起的模 8 周期）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-035642-CA04-OEISA396798CorrectedFirstConjecture",
+  "review_scope": {
+    "boundary_cases": "The target starts at degree 2. At degrees 2, 3, 4 and 5 the residues are 1, 1, 5 and 5. Degree 6 starts the next block. Hanna's original degree-one alignment instead requires 5 at degree 3, where a(3)=9 has residue 1.",
+    "correspondence": {
+      "conclusion": "The coefficient of X to the power n in A has residue 1 for offsets 0 and 1 modulo 4 and residue 5 for offsets 2 and 3 modulo 4, measured from n=2.",
+      "correspondence": "Stabilization realizes the source generating series. Divisibility of the difference by 8 encodes congruence, and the offset expression gives precisely the four consecutive degrees in each block.",
+      "definitions": "A is the unique zero-constant integral formal power series given by A=X+A∘4·A∘5. Iteration is formal substitution starting at X and the factors have the ordinary Cauchy product.",
+      "hypotheses": "The Lean fixed-point series is the normalized source series. Degrees range over natural n ≥ 2.",
+      "reviewer": "site-review-0x3WiO2yjy9I2vAvmyRquLMZczyrbVlUAv95ffdMTpE",
+      "scope": "The complete corrected first %C conjecture for A itself. Hanna’s literal original claim and the second through eighth iterate claims each have their own scope.",
+      "source_statement": "OEIS A396798 revision 19, first %C comment and first %F line with formula (1.a). Revision 3 records Hanna’s original alignment and revision 13 records Goyal’s correction."
+    },
+    "dependencies": "Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The target imports Mathlib PowerSeries substitution and integer ring definitions.",
+    "domains": "Integer coefficients, a zero-constant formal power series, natural composition counts and natural degrees.",
+    "nonvacuity": "For R equal to the integers and r=4, Goyal's Lemma 4.1 gives the unique normalized solution. The zero constant assumption forces linear coefficient one by the defining equation. Independent Lean compilation of a396798_source_spec establishes existence and uniqueness of the exact coefficient-stabilized definition among all zero-constant integral solutions.",
+    "preparer": "site-publication-e03d36f95310727995f671f9bb24cf1c5e524de9",
+    "reviewer": "site-review-0x3WiO2yjy9I2vAvmyRquLMZczyrbVlUAv95ffdMTpE",
+    "source_sha256": "8246fea26c80c533ce450903d67eaec4f7505b89845d00ad67e2f034d4a192e3",
+    "target_digest": "860a5245cba4a8cdc8a2ee0c478bec5d177d184bf7f265ba1a343d2c6b6d480c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna",
+      "Dev D. Goyal"
+    ],
+    "locator": "OEIS A396798, revision 19, first %C comment and %F (1.a). The starting index was amended in revision 13.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna added the first conjecture in OEIS revision 3 (June 16, 2026) with the block starting at n=1. In §1.2 of his October 2026 preprint, Dev D. Goyal points out that a(3)=9 has remainder 1 where that alignment requires 5. Goyal changed the starting index to n=2 in revision 13 (October 28, 2026), and proves the corrected result in Corollary 3.2. The current entry attributes the correction to him. The preprint credits ChatGPT with the proof strategy and Lean code under Goyal’s direction and Claude with checking the work. The Lean4Human proof candidate uses the TrureTuring fourth- and fifth-iterate results to derive the corrected first-iterate conclusion from the defining equation.",
+    "revision": "e03d36f95310727995f671f9bb24cf1c5e524de9",
+    "sha256": "8246fea26c80c533ce450903d67eaec4f7505b89845d00ad67e2f034d4a192e3"
+  },
+  "source_digest": "8246fea26c80c533ce450903d67eaec4f7505b89845d00ad67e2f034d4a192e3",
+  "sources": {
+    "README.md": {
+      "sha256": "8246fea26c80c533ce450903d67eaec4f7505b89845d00ad67e2f034d4a192e3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\nimport Mathlib.Algebra.Ring.Int.Defs\n\nopen PowerSeries\n\n/-- The zeroth compositional iterate is X. Each successor substitutes A for X. -/\nnoncomputable def A396798.iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => X\n  | k + 1 => (A396798.iterate A k).subst A\n\n/-- The right-hand side of OEIS A396798, formula (1.a). -/\nnoncomputable def A396798.step (A : PowerSeries ℤ) : PowerSeries ℤ :=\n  X + A396798.iterate A 4 * A396798.iterate A 5\n\n/-- The integral fixed point, taking each coefficient after it has stabilized. -/\nnoncomputable def A396798.series : PowerSeries ℤ :=\n  mk fun n => coeff n (A396798.step^[n + 1] 0)\n\n/-- The coefficients of A have residues 1, 1, 5, 5 from degree two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    (8 : ℤ) ∣ coeff n A396798.series - (if (n - 2) % 4 < 2 then (1 : ℤ) else 5)\n",
+    "state": "preparing",
+    "target_digest": "860a5245cba4a8cdc8a2ee0c478bec5d177d184bf7f265ba1a343d2c6b6d480c"
+  },
+  "target_id": "proposition"
+}
